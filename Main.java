@@ -1,47 +1,31 @@
-public class Main {
+public class Main{
 
-    public static void performService(Serviceable item) {
-        item.service();
-    }
+    public static void main(String[] args){
 
-    public static void main(String[] args) {
+        Vehicle v1 = new Vehicle();
+        v1.brand = "Volkswagen";
+        v1.model = "Beetle";
+        v1.year = 1985;
 
-        Car car = new Car("Toyota", "Vios", 2022);
+        Vehicle v2 = new Vehicle();
+        v2.brand = "Nissan";
+        v2.model = "GT-R";
+        v2.year = 2015;
 
-        Motorcycle motorcycle =
-            new Motorcycle("Honda", "Click", 2023);
+        Vehicle v3 = new Vehicle();
+        v3.brand = "Mitsubishi";
+        v3.model = "Lancer";
+        v3.year = 2010;
 
-        Truck truck =
-            new Truck("Isuzu", "Elf", 2021);
+        v1.displayInfo();
+        System.out.println(v1.calculateAge());
+        System.out.println(v1.isVintage());
+        v2.displayInfo();
+        System.out.println(v2.calculateAge());
+        System.out.println(v2.isVintage());
+        v3.displayInfo();
+        System.out.println(v3.calculateAge());
+        System.out.println(v3.isVintage());
 
-        Printer printer = new Printer();
-
-        Vehicle[] vehicles = {
-            car, motorcycle, truck
-        };
-
-        System.out.println("===== VEHICLE INFORMATION =====");
-
-        for (Vehicle vehicle : vehicles) {
-
-            vehicle.displayInfo();
-
-            vehicle.moveForward();
-            vehicle.moveBackwards();
-            vehicle.moveLeft();
-            vehicle.moveRight();
-
-            System.out.println("----------------------");
-        }
-
-        Serviceable[] items = {
-            car, motorcycle, truck, printer
-        };
-
-        System.out.println("\n===== SERVICE INFORMATION =====");
-
-        for (Serviceable item : items) {
-            performService(item);
-        }
     }
 }
